@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:OllamaChat.ViewModels"
+             xmlns:models="clr-namespace:OllamaChat.Models"
+             x:Class="OllamaChat.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             Title="Settings"
+             BackgroundColor="#1A1A2E">
+
+    <ScrollView x:Name="SettingsRoot">
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Server URL -->
+            <Label Text="Ollama Server URL"
+                   FontSize="14"
+                   TextColor="#888" />
+
+            <Entry Text="{Binding ServerUrl}"
+                   Placeholder="http://localhost:11434"
+                   PlaceholderColor="#666"
+                   TextColor="White"
+                   BackgroundColor="#16213E"
+                   FontSize="16" />
+
+            <!-- API Key -->
+            <Label Text="API Key"
+                   FontSize="14"
+                   TextColor="#888" />
+
+            <Entry Text="{Binding ApiKey}"
+                   Placeholder="Optional — leave blank if not required"
+                   PlaceholderColor="#666"
+                   TextColor="White"
+                   BackgroundColor="#16213E"
+                   FontSize="16"
+                   IsPassword="True" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Test Connection"
+                        Command="{Binding TestConnectionCommand}"
+                        BackgroundColor="#0F3460"
+                        TextColor="White"
+                        CornerRadius="8" />
+                <Button Text="Save"
+                        Command="{Binding SaveSettingsCommand}"
+                        BackgroundColor="#E94560"
+                        TextColor="White"
+                        CornerRadius="8" />
+            </HorizontalStackLayout>
+
+            <Label Text="{Binding ConnectionStatus}"
+                   FontSize="14"
+                   TextColor="#53cf6c" />
+
+            <!-- Separator -->
+            <BoxView HeightRequest="1" Color="#333" Margin="0,10" />
+
+            <!-- GPU Name -->
+            <Label Text="GPU Name"
+                   FontSize="14"
+                   TextColor="#888" />
+
+            <Label Text="Displayed in response stats (e.g. Quadro P620, Tesla P4)."
+                   FontSize="12"
+                   TextColor="#555" />
+
+            <Entry Text="{Binding GpuName}"
+                   Placeholder="e.g. Tesla P4"
+                   PlaceholderColor="#666"
+                   TextColor="White"
+                   BackgroundColor="#16213E"
+                   FontSize="16" />
+
+            <!-- Separator -->
+            <BoxView HeightRequest="1" Color="#333" Margin="0,10" />
+
+            <!-- Enter Key Behavior -->
+            <Label Text="Enter Key Behavior"
+                   FontSize="14"
+                   TextColor="#888" />
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Enter sends message (off = new line)"
+                       FontSize="14"
+                       TextColor="White"
+                       VerticalOptions="Center" />
+                <Switch Grid.Column="1"
+                        IsToggled="{Binding EnterSendsMessage}"
+                        OnColor="#E94560"
+                        ThumbColor="White" />
+            </Grid>
+
+            <!-- Separator -->
+            <BoxView HeightRequest="1" Color="#333" Margin="0,10" />
+
+            <!-- System Prompt -->
+            <Label Text="System Prompt"
+                   FontSize="14"
+                   TextColor="#888" />
+
+            <Label Text="Sets the AI's behavior and personality for all new conversations."
+                   FontSize="12"
+                   TextColor="#555" />
+
+            <Editor Text="{Binding SystemPrompt}"
+                    Placeholder="e.g. You are a helpful assistant. Be concise in your responses."
+                    PlaceholderColor="#666"
+                    TextColor="White"
+                    BackgroundColor="#16213E"
+                    FontSize="14"
+                    HeightRequest="150"
+                    AutoSize="TextChanges"
+                    MaximumHeightRequest="300" />
+
+            <Button Text="Save System Prompt"
+                    Command="{Binding SaveSettingsCommand}"
+                    BackgroundColor="#E94560"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HorizontalOptions="Start" />
+
+            <!-- Separator -->
+            <BoxView HeightRequest="1" Color="#333" Margin="0,10" />
+
+            <!-- Model Management -->
+            <Label Text="Model Management"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="White" />
+
+            <!-- Pull new model -->
+            <Label Text="Pull a New Model"
+                   FontSize="14"
+                   TextColor="#888" />
+
+            <Label Text="Search the Ollama model library or type a name manually"
+                   FontSize="12"
+                   TextColor="#555" />
+
+            <!-- Search bar -->
+            <SearchBar Text="{Binding SearchText}"
+                       Placeholder="Search models (e.g. llama, gemma, phi)..."
+                       PlaceholderColor="#666"
+                       TextColor="White"
+                       BackgroundColor="#16213E"
+                       IsEnabled="{Binding IsPulling, Converter={StaticResource InvertBoolConverter}}" />
+
+            <!-- Loading indicator -->
+            <HorizontalStackLayout IsVisible="{Binding IsLoadingRegistry}" Spacing="8">
+                <ActivityIndicator IsRunning="{Binding IsLoadingRegistry}"
+                                   Color="#E94560"
+                                   HeightRequest="18" WidthRequest="18" />
+                <Label Text="Loading model library..."
+                       FontSize="12" TextColor="#888" />
+            </HorizontalStackLayout>
+
+            <!-- Available models from registry -->
+            <CollectionView ItemsSource="{Binding FilteredRegistryModels}"
+                            HeightRequest="200"
+                            IsVisible="{Binding IsLoadingRegistry, Converter={StaticResource InvertBoolConverter}}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:OllamaModel">
+                        <Frame Margin="0,2" Padding="10,8" CornerRadius="8"
+                               BackgroundColor="#0F3460" HasShadow="False">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Name}"
+                                           FontSize="14"
+                                           TextColor="White"
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding SizeDisplay}"
+                                           FontSize="11"
+                                           TextColor="#888" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1"
+                                        Text="Pull"
+                                        FontSize="13"
+                                        BackgroundColor="#E94560"
+                                        TextColor="White"
+                                        CornerRadius="6"
+                                        HeightRequest="34"
+                                        Padding="12,0"
+                                        x:DataType="{x:Null}"
+                                        Command="{Binding Source={x:Reference SettingsRoot}, Path=BindingContext.PullModelCommand}"
+                                        CommandParameter="{Binding Name}"
+                                        IsEnabled="{Binding Source={x:Reference SettingsRoot}, Path=BindingContext.IsPulling, Converter={StaticResource InvertBoolConverter}}" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <Label Text="No matching models found"
+                           TextColor="#666"
+                           FontSize="13"
+                           HorizontalOptions="Center"
+                           Margin="0,15" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+            <!-- Manual pull -->
+            <Label Text="Or enter a model name manually:"
+                   FontSize="12"
+                   TextColor="#555"
+                   Margin="0,5,0,0" />
+
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <Entry Text="{Binding PullModelName}"
+                       Placeholder="e.g. gemma2:2b"
+                       PlaceholderColor="#666"
+                       TextColor="White"
+                       BackgroundColor="#16213E"
+                       FontSize="16"
+                       IsEnabled="{Binding IsPulling, Converter={StaticResource InvertBoolConverter}}" />
+                <Button Grid.Column="1"
+                        Text="Pull"
+                        Command="{Binding PullModelCommand}"
+                        IsEnabled="{Binding IsPulling, Converter={StaticResource InvertBoolConverter}}"
+                        BackgroundColor="#0F3460"
+                        TextColor="White"
+                        CornerRadius="8" />
+                <Button Grid.Column="2"
+                        Text="Cancel"
+                        Command="{Binding CancelPullCommand}"
+                        IsVisible="{Binding IsPulling}"
+                        BackgroundColor="#E94560"
+                        TextColor="White"
+                        CornerRadius="8" />
+            </Grid>
+
+            <!-- Pull progress -->
+            <ProgressBar Progress="{Binding PullProgress}"
+                         IsVisible="{Binding IsPulling}"
+                         ProgressColor="#E94560"
+                         HeightRequest="8" />
+
+            <Label Text="{Binding PullStatus}"
+                   FontSize="12"
+                   TextColor="#53cf6c"
+                   Margin="0,2,0,5" />
+
+            <!-- Installed models list -->
+            <Label Text="Installed Models"
+                   FontSize="14"
+                   TextColor="#888"
+                   Margin="0,5,0,0" />
+
+            <CollectionView ItemsSource="{Binding InstalledModels}"
+                            HeightRequest="300">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:OllamaModel">
+                        <Frame Margin="0,3" Padding="12,10" CornerRadius="8"
+                               BackgroundColor="#16213E" HasShadow="False">
+                            <Grid ColumnDefinitions="*,Auto,Auto">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Name}"
+                                           FontSize="15"
+                                           TextColor="White"
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding SizeDisplay}"
+                                           FontSize="12"
+                                           TextColor="#888" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="2"
+                                        Text="🗑"
+                                        FontSize="16"
+                                        BackgroundColor="Transparent"
+                                        TextColor="#E94560"
+                                        x:DataType="{x:Null}"
+                                        Command="{Binding Source={x:Reference SettingsRoot}, Path=BindingContext.DeleteModelCommand}"
+                                        CommandParameter="{Binding Name}"
+                                        WidthRequest="45"
+                                        HeightRequest="40"
+                                        Padding="0" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <Label Text="No models installed — pull one above!"
+                           TextColor="#666"
+                           FontSize="14"
+                           HorizontalOptions="Center"
+                           Margin="0,20" />
+                </CollectionView.EmptyView>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

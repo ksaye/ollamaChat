@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Llama head foreground (white on transparent) -->
+  <g transform="translate(64,68) scale(0.85)">
+    <path d="M-8,-52 C-12,-52 -18,-44 -20,-36 C-22,-28 -20,-18 -18,-10 C-16,-2 -18,8 -22,20 C-26,32 -30,44 -28,48 C-24,54 -10,54 0,54 C10,54 24,54 28,48 C30,44 26,32 22,20 C18,8 16,-2 18,-10 C20,-18 22,-28 20,-36 C18,-44 12,-52 8,-52 Z"
+          fill="white"/>
+    <path d="M-18,-36 L-28,-58 C-29,-62 -26,-64 -24,-60 L-16,-42"
+          fill="white" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M18,-36 L28,-58 C29,-62 26,-64 24,-60 L16,-42"
+          fill="white" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="-8" cy="-24" r="4" fill="#1A1A2E"/>
+    <circle cx="8" cy="-24" r="4" fill="#1A1A2E"/>
+    <ellipse cx="0" cy="-10" rx="6" ry="4" fill="#e0d8d0" opacity="0.5"/>
+    <circle cx="-2" cy="-11" r="1.5" fill="#1A1A2E"/>
+    <circle cx="2" cy="-11" r="1.5" fill="#1A1A2E"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    x:Class="OllamaChat.Resources.Styles.Colors">
+
+    <Color x:Key="Primary">#E94560</Color>
+    <Color x:Key="Secondary">#0F3460</Color>
+    <Color x:Key="Tertiary">#16213E</Color>
+    <Color x:Key="Background">#1A1A2E</Color>
+    <Color x:Key="Surface">#16213E</Color>
+    <Color x:Key="TextPrimary">White</Color>
+    <Color x:Key="TextSecondary">#888888</Color>
+    <Color x:Key="Accent">#E94560</Color>
+
+</ResourceDictionary>
